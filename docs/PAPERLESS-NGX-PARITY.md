@@ -10,13 +10,13 @@
 > re-measured at `5be3d17` (2026-11-23, after #112: OIDC sign-in). Rows that
 > changed are marked "(5be3d17)". That
 > is what this repo's `Dockerfile` builds: it clones each sibling's default
-> branch when `TESSERACT_RS_REF` is unset, so **a deployment built before the
+> branch at its current head, so **a deployment built before the
 > metadata commits (`3a200c9`, `068ddd7`) has none of the metadata features
 > below** (definitions, assignments, review, AUTO suggestions); upload, search,
 > detail and confirmed delete predate those commits. A live service whose index
-> page has no link to `/definitions` is such a build. Rebuild it from a
-> `TESSERACT_RS_REF` that contains both commits; if the ref is unchanged,
-> rebuild without the cached clone layer, because a plain redeploy can reuse it.
+> page has no link to `/definitions` is such a build. Trigger a new deployment
+> (not a redeploy, which reuses the finished build) so the clone step runs
+> again against the current heads.
 >
 > **Sources.** The tesseract-rs side is read from source, each row cited. The
 > paperless-ngx side is stated from knowledge of that project's UI and was

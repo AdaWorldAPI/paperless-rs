@@ -52,13 +52,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /src
 
-# Internal repositories float: unset = each repo's default branch, so every
-# deployment builds the current heads (no internal pins). Set a ref only to
-# build a branch on purpose, for example to try a PR before it merges.
-ARG TESSERACT_RS_REF=""
-ARG LANCE_GRAPH_REF=""
-ARG NDARRAY_REF=""
-ARG OGAR_REF=""
+# Internal repositories float: every deployment clones each repo's DEFAULT
+# branch (tesseract-rs and ndarray `master`, lance-graph and OGAR `main`) at
+# its current head. There is deliberately no ref argument: a branch, tag or
+# commit set as a Railway build variable would silently pin this production
+# image to an old tesseract-rs, and nothing in the build would say so. To try
+# a branch before it merges, build tesseract-rs's own Dockerfile instead.
 # A new deployment must build the repositories' CURRENT heads. The clone step's text
 # does not change when tesseract-rs (or a sibling) moves, so a cached layer would keep
 # building the old code. Railway injects RAILWAY_DEPLOYMENT_ID at build time, new for
@@ -68,15 +67,14 @@ ARG RAILWAY_DEPLOYMENT_ID=""
 RUN set -eu; \
     echo "deployment ${RAILWAY_DEPLOYMENT_ID:-local}: cloning current heads"; \
     clone() { \
-      name="$1"; ref="$2"; \
-      git clone --depth 1 ${ref:+--branch "$ref"} \
-        "https://github.com/AdaWorldAPI/$name.git" "/src/$name"; \
-      echo "cloned $name @ ${ref:-default branch} = $(git -C "/src/$name" rev-parse --short HEAD)"; \
+      name="$1"; \
+      git clone --depth 1 "https://github.com/AdaWorldAPI/$name.git" "/src/$name"; \
+      echo "cloned $name @ $(git -C "/src/$name" rev-parse --abbrev-ref HEAD) = $(git -C "/src/$name" rev-parse --short HEAD)"; \
     }; \
-    clone tesseract-rs "$TESSERACT_RS_REF"; \
-    clone lance-graph "$LANCE_GRAPH_REF"; \
-    clone ndarray "$NDARRAY_REF"; \
-    clone OGAR "$OGAR_REF"
+    clone tesseract-rs; \
+    clone lance-graph; \
+    clone ndarray; \
+    clone OGAR
 
 WORKDIR /src/tesseract-rs
 

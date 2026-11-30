@@ -67,7 +67,7 @@ paperless-rs copies that model:
 | Build settings | `CARGO_PROFILE_{DEV,TEST,RELEASE}_DEBUG=0`, `CARGO_INCREMENTAL=0`; refuse to run when `RUSTFLAGS` is set, as report-rs does |
 | Preview vs production | `VALIDATE_MODE` from `RAILWAY_ENVIRONMENT_NAME`: production runs everything and every failure blocks; a PR preview blocks on build, security and the intake round trip, and reports the rest |
 | GitHub Actions | one `workflow_dispatch` job that runs the same script; no push or pull_request trigger |
-| Dependencies | floating: tesseract-rs, lance-graph, ndarray and OGAR clone their default branch, as today; no lock file; refs pinned only through the existing `*_REF` build args when a deploy must be reproduced |
+| Dependencies | floating: tesseract-rs, lance-graph, ndarray and OGAR clone their default branch at its current head; no lock file and no ref arguments, so a deployment cannot be pinned to an older head |
 | Toolchain | read from the cloned tesseract-rs `rust-toolchain.toml` (rustup honours it); the base image tag only needs the right minor |
 
 The test gate needs `--release`: tesseract-rs's recognition tests do not finish in a debug build (tesseract-rs CLAUDE.md, "Debug-vs-release lesson"). That makes the build long; measure the first run before tightening anything.

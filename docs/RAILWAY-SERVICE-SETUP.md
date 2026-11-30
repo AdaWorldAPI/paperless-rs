@@ -42,10 +42,10 @@ existing service.
    | `BRAND_ACCENT` | for example `#0f766e` | optional, `#rgb` or `#rrggbb` |
    | `BRAND_LOGO_URL` | an `https://` URL or `/path` | optional |
 
-   No secrets are needed: the build clones public repositories only. The
-   Dockerfile also accepts optional build arguments `TESSERACT_RS_REF`,
-   `LANCE_GRAPH_REF`, `NDARRAY_REF` and `OGAR_REF` to reproduce a specific
-   build; leave them unset normally.
+   No secrets are needed: the build clones public repositories only, always
+   at each repository's default-branch head. The Dockerfile takes no ref
+   arguments; a leftover `TESSERACT_RS_REF`, `LANCE_GRAPH_REF`, `NDARRAY_REF`
+   or `OGAR_REF` variable on the service is ignored and can be deleted.
 5. Settings → Deploy → healthcheck path `/` while the image predates
    tesseract-rs #112; switch it to `/healthz` (answers `ok` without a session)
    once a build that includes #112 is deployed, and before turning sign-in on,
@@ -122,9 +122,9 @@ Railway-generated hostname only exists once it is generated. So turn sign-in on
 first with a placeholder callback, then add the domain:
 
 1. Make sure the deployed image includes tesseract-rs #112. The Dockerfile clones
-   tesseract-rs's default branch, but Railway may reuse a cached clone layer:
-   redeploy with the build cache disabled (or set `TESSERACT_RS_REF` to the merge
-   commit) after #112 merges. The healthcheck path is `/healthz` from here on.
+   tesseract-rs's default branch, but a Railway redeploy reuses its finished
+   build: trigger a new deployment (or redeploy with the build cache disabled)
+   after #112 merges. The healthcheck path is `/healthz` from here on.
 2. Set all `PAPERLESS_OIDC_*` variables and `PAPERLESS_SESSION_KEY`, with
    `PAPERLESS_OIDC_REDIRECT_URL=https://placeholder.invalid/auth/callback`, and
    redeploy. Check the deploy log for
