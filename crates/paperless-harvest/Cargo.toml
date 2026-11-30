@@ -1,0 +1,21 @@
+[package]
+name = "paperless-harvest"
+description = "Harvest paperless-ngx's source into SPO ore and record every stratum that is not read yet as slag."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ruff_python_spo.workspace = true
+ruff_spo_triplet.workspace = true
+serde_json.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

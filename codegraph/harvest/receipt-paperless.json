@@ -1,0 +1,28 @@
+{
+  "app": "paperless",
+  "extractors": {
+    "models": {
+      "fields": 0,
+      "functions": 0,
+      "models": 0,
+      "models_without_fields": 0
+    },
+    "plain": {
+      "fields": 842,
+      "functions": 4797,
+      "models": 1179,
+      "models_without_fields": 881
+    }
+  },
+  "plain_residuals": {
+    "ModuleConstant": 595,
+    "NestedClass": 102,
+    "NonLiteralAssign": 663,
+    "NonNameAssignTarget": 17,
+    "UnresolvedAnnotation": 59,
+    "UnresolvedBase": 88
+  },
+  "root": "src",
+  "source_rev": "6ce43be4009cf071a990160088db331ede1a82ae",
+  "version": 1
+}

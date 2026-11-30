@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/paperless-kv", "crates/paperless-intake", "crates/paperless-token"]
+members = ["crates/paperless-kv", "crates/paperless-intake", "crates/paperless-token", "crates/paperless-harvest"]
 
 [workspace.package]
 version = "0.0.1"
@@ -76,6 +76,11 @@ deepnsm-v2 = { git = "https://github.com/AdaWorldAPI/lance-graph", branch = "mai
 # the default set drags zstd-sys, a C build).
 tantivy = { git = "https://github.com/AdaWorldAPI/tantivy", branch = "main", default-features = false }
 sha2 = { version = "0.10", default-features = false }
+# The paperless-ngx harvest (crates/paperless-harvest): the Python frontend and
+# the shared SPO carrier, both floating on ruff `main` like every internal repo.
+ruff_python_spo = { git = "https://github.com/AdaWorldAPI/ruff", branch = "main" }
+ruff_spo_triplet = { git = "https://github.com/AdaWorldAPI/ruff", branch = "main" }
+serde_json = "1"
 
 [patch."https://github.com/AdaWorldAPI/tesseract-rs"]
 ogar-vocab = { git = "https://github.com/AdaWorldAPI/OGAR", branch = "main" }

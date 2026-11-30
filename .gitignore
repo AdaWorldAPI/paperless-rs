@@ -2,3 +2,5 @@ target
 Cargo.lock
 __pycache__/
 *.pyc
+# The harvest ore is regenerable (crates/paperless-harvest) and several MB.
+codegraph/harvest/ore-*.ndjson
