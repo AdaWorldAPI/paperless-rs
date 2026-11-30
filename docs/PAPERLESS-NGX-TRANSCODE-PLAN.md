@@ -76,6 +76,32 @@ local_mask`, with `global_mask = ogar-rbac(role)` over the harvested route
 permissions. The nav manifest is editable config seeded from the harvest
 (playbook §6b), never a hard-coded route list.
 
+## 5b. Storage: one fast primary, two redundant copies
+
+Requirement (2026-11-30): lance-graph is the fast path; S3 and SharePoint are
+redundancy and convenience; file bytes stay out of the hot path.
+
+| Tier | Holds | Where | Exists today | Gap |
+| --- | --- | --- | --- | --- |
+| Hot: records | document records, fields, the doc-IR, search keys | lance-graph / Lance table on the Railway volume `volume01` | yes: `tesseract-paperless::store` (`archive.lance`, `ARCHIVE_URI`) | none for the move; the path becomes `volume01` |
+| KV: blobs | original bytes, keyed by SHA-256 | a separate Lance dataset on `volume01` (key `FixedSizeBinary(32)`, bytes in a blob-encoded column), never joined into a record scan | partly: originals are plain files, one per SHA-256, in `tesseract_paperless::blobs::BlobStore` (`BLOB_DIR`, `/app/data/blobs` on Railway) | the separate KV table; lance-graph has no blob KV crate, so this lands in the consumer, not as a hand-rolled lance-graph primitive |
+| Redundancy: S3 | `originals/<sha256>`, `documents/<sha256>.json`, `metadata/current.json` | Tigris, configured by Railway variables `PAPERLESS_S3_*` | yes: `tesseract-paperless-web` `s3.rs` + `replica.rs` (Slice C), restore runs in `AppState::load` | none; reuse |
+| Redundancy + convenience: SharePoint | the same documents, browsable in a Teams SharePoint site / OneDrive | Microsoft Graph upload to the Teams site's document library | the intent shape exists in spear (`UploadIntent`, `DriveScope`); its Graph transport is a stub (report-rs `report-egress-convergence-v1.md`, gap G-D1); `ogar-az` is read-only | spear `transport/graph.rs` resumable upload, then a fan-out stage here |
+
+Rules the tiers keep:
+
+- **Order:** the KV blob lands first, then the record (a record never points
+  at bytes that are not there); S3 and SharePoint follow as copies of a
+  committed version, never ahead of it. This is the order `replica.rs`
+  already uses (original before record; record first on delete).
+- **Keys:** one SHA-256 address in all four tiers; no tier invents its own id.
+- **Separate configuration:** the S3 client reads only `PAPERLESS_S3_*`, never
+  `AWS_*` or report-rs's variables; SharePoint credentials likewise get their
+  own variables.
+- **SharePoint edits coming back** follow report-rs §12.3: an inbound edit
+  becomes a new version whose parent is the version that was pushed, and a
+  mismatch with the head is a conflict, not an overwrite.
+
 ## 6. Phases
 
 1. **Harvest.** Run `ruff_python_spo` over `src/`; write
