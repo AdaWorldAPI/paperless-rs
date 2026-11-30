@@ -78,8 +78,10 @@ permissions. The nav manifest is editable config seeded from the harvest
 
 ## 5b. Storage: one fast primary, two redundant copies
 
-Requirement (2026-11-30): lance-graph is the fast path; S3 and SharePoint are
-redundancy and convenience; file bytes stay out of the hot path.
+Requirement (2026-11-30): the lance-graph KV on the Railway volume `volume01`
+is for speed, kept as a separate table so file blobs are never in the hot
+path; S3 (Tigris) and SharePoint / OneDrive are for redundancy, and the Teams
+SharePoint site is the convenient place to use the documents.
 
 | Tier | Holds | Where | Exists today | Gap |
 | --- | --- | --- | --- | --- |
