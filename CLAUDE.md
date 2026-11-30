@@ -108,8 +108,8 @@ a confusing "failed to load source", not a clear error.
 
 ## Toolchain
 
-Pinned `1.97.1` in `rust-toolchain.toml`, matching the workspace-wide sweep
-(lance-graph #896). Bare `cargo` in this checkout resolves to it. Never
+Pinned in `rust-toolchain.toml` (its `channel` line; the bump log there says
+why each bump happened). Bare `cargo` in this checkout resolves to it. Never
 auto-track `stable`; bump explicitly with the gates green.
 
 ## Layout
