@@ -91,7 +91,17 @@ permissions. The nav manifest is editable config seeded from the harvest
 6. **Parity.** Structure: render → parse → re-derive against the digest.
    Value: PostgreSQL rows against the Rust writes.
 
-## 7. Open decisions
+## 7. Decisions
+
+Decided 2026-11-30:
+
+- **D1:** paperless-rs is the transcode consumer; intake and OCR come from
+  tesseract-rs by git; tesseract-paperless-web keeps running until parity.
+- **D2:** the Angular arm uses a full TypeScript parser and walks the AST
+  (handles computed routes), not a literal scan.
+- **D3:** structure oracle and harvest first; the value oracle is deferred.
+
+The options as they were put:
 
 - **D1 — where the consumer lives.** This repo's CLAUDE.md marks its crates a
   dead copy and points at tesseract-rs's `tesseract-paperless-web`, which runs
