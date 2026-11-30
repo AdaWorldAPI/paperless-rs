@@ -1,0 +1,1180 @@
+{
+  "app": "paperless",
+  "groups": [
+    {
+      "count": 241,
+      "detail": "",
+      "examples": [
+        "paperless.settings.__init__::logger",
+        "paperless.settings.__init__::DEBUG",
+        "paperless.settings.__init__::BASE_DIR"
+      ],
+      "note": "settings arm: a setting is a deployment config row (environment variable with its default)",
+      "reason": "ModuleConstant",
+      "verdict": "melt"
+    },
+    {
+      "count": 241,
+      "detail": "",
+      "examples": [
+        "paperless.consumers::HEARTBEAT_INTERVAL",
+        "paperless.consumers::HEARTBEAT_MESSAGE",
+        "paperless.auth::logger"
+      ],
+      "note": "",
+      "reason": "ModuleConstant",
+      "verdict": "triage"
+    },
+    {
+      "count": 95,
+      "detail": "",
+      "examples": [
+        "paperless.tests.test_checks::DEPRECATED_VARS",
+        "paperless.tests.parsers.test_parse_modes::_LONG_TEXT",
+        "paperless.tests.parsers.test_parse_modes::_SHORT_TEXT"
+      ],
+      "note": "test code is not transcoded",
+      "reason": "ModuleConstant",
+      "verdict": "inert"
+    },
+    {
+      "count": 77,
+      "detail": "subscript",
+      "examples": [
+        "paperless.serialisers:UserSerializer:",
+        "paperless.serialisers:GroupSerializer:",
+        "paperless.serialisers:SocialAccountSerializer:"
+      ],
+      "note": "ruff arm: read a subscripted base as its head plus its type argument (ModelSerializer[User] binds the serializer to User)",
+      "reason": "UnresolvedBase",
+      "verdict": "melt"
+    },
+    {
+      "count": 66,
+      "detail": "name",
+      "examples": [
+        "paperless.views:UserViewSet:model",
+        "paperless.views:UserViewSet:serializer_class",
+        "paperless.views:UserViewSet:pagination_class"
+      ],
+      "note": "Django URL arm: serializer_class / filterset_class / pagination_class bind the route to its DTO",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 28,
+      "detail": "",
+      "examples": [
+        "paperless.serialisers:UserSerializer:Meta",
+        "paperless.serialisers:GroupSerializer:Meta",
+        "paperless.serialisers:SocialAccountSerializer:Meta"
+      ],
+      "note": "DRF serializer arm: Meta.model and Meta.fields bind the API DTO to its model",
+      "reason": "NestedClass",
+      "verdict": "melt"
+    },
+    {
+      "count": 28,
+      "detail": "name",
+      "examples": [
+        "paperless.serialisers:ApplicationConfigurationSerializer:validate_llm_embedding_endpoint",
+        "paperless.admin:PaperlessUserAdmin:form",
+        "paperless.views:PaperlessObtainAuthTokenView:serializer_class"
+      ],
+      "note": "",
+      "reason": "NonLiteralAssign",
+      "verdict": "triage"
+    },
+    {
+      "count": 24,
+      "detail": "call:IntegerField",
+      "examples": [
+        "paperless_mail.serialisers:MailAccountSerializer:imap_port",
+        "paperless_mail.serialisers:MailRuleSerializer:order",
+        "documents.serialisers:MatchingModelSerializer:document_count"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 23,
+      "detail": "",
+      "examples": [
+        "paperless_mail.models:MailAccount:ImapSecurity",
+        "paperless_mail.models:MailAccount:MailAccountType",
+        "paperless_mail.models:MailRule:ConsumptionScope"
+      ],
+      "note": "Django model arm, choices shape: TextChoices / IntegerChoices give a field its selection values",
+      "reason": "NestedClass",
+      "verdict": "melt"
+    },
+    {
+      "count": 23,
+      "detail": "call:BooleanField",
+      "examples": [
+        "documents.serialisers:DocumentVersionInfoSerializer:is_root",
+        "documents.serialisers:DocumentSerializer:remove_inbox_tags",
+        "documents.serialisers:DocumentSelectionSerializer:all"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 22,
+      "detail": "",
+      "examples": [
+        "paperless.models:AbstractSingletonModel:Meta",
+        "paperless.models:ApplicationConfiguration:Meta",
+        "paperless_mail.models:MailAccount:Meta"
+      ],
+      "note": "Django model arm, Meta shape: ordering, verbose_name, constraints",
+      "reason": "NestedClass",
+      "verdict": "melt"
+    },
+    {
+      "count": 21,
+      "detail": "call:CharField",
+      "examples": [
+        "paperless.serialisers:PaperlessAuthTokenSerializer:code",
+        "paperless_mail.serialisers:MailRuleSerializer:action_parameter",
+        "documents.serialisers:DuplicateDocumentSummarySerializer:title"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 18,
+      "detail": "call:SerializerMethodField",
+      "examples": [
+        "paperless.serialisers:UserSerializer:inherited_permissions",
+        "paperless.serialisers:UserSerializer:is_mfa_enabled",
+        "paperless.serialisers:SocialAccountSerializer:name"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 17,
+      "detail": "",
+      "examples": [
+        "paperless.migrations.0008_replace_skip_archive_file::_MODE_MAP",
+        "paperless.migrations.0008_replace_skip_archive_file::_ARCHIVE_MAP",
+        "paperless_ai.migrations.m0001_v1_to_v2::_V1_SELECT"
+      ],
+      "note": "migration bodies: the schema comes from the model fields, not the migration history",
+      "reason": "ModuleConstant",
+      "verdict": "inert"
+    },
+    {
+      "count": 14,
+      "detail": "",
+      "examples": [
+        "paperless.urls::",
+        "paperless.urls::",
+        "paperless.urls::"
+      ],
+      "note": "",
+      "reason": "NonNameAssignTarget",
+      "verdict": "triage"
+    },
+    {
+      "count": 12,
+      "detail": "",
+      "examples": [
+        "paperless.filters:UserFilterSet:Meta",
+        "paperless.filters:GroupFilterSet:Meta",
+        "paperless_mail.filters:ProcessedMailFilterSet:Meta"
+      ],
+      "note": "django-filter arm: Meta.model and Meta.fields give a list screen its filter facets",
+      "reason": "NestedClass",
+      "verdict": "melt"
+    },
+    {
+      "count": 10,
+      "detail": "call:ListField",
+      "examples": [
+        "documents.serialisers:PermissionSetSerializer:users",
+        "documents.serialisers:PermissionSetSerializer:groups",
+        "documents.serialisers:DocumentListSerializer:documents"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 10,
+      "detail": "call:ObjectFilter",
+      "examples": [
+        "documents.filters:DocumentFilterSet:tags__id__all",
+        "documents.filters:DocumentFilterSet:tags__id__none",
+        "documents.filters:DocumentFilterSet:tags__id__in"
+      ],
+      "note": "django-filter arm: a filter is a facet of a list screen (structure oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 10,
+      "detail": "call:PrimaryKeyRelatedField",
+      "examples": [
+        "documents.serialisers:TagSerializer:parent",
+        "documents.serialisers:CustomFieldInstanceSerializer:field",
+        "documents.serialisers:DocumentSerializer:owner"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 10,
+      "detail": "call:order_by",
+      "examples": [
+        "paperless.views:UserViewSet:queryset",
+        "paperless.views:GroupViewSet:queryset",
+        "paperless_mail.views:MailAccountViewSet:queryset"
+      ],
+      "note": "Django URL arm: a ViewSet's queryset names the model behind the route",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 9,
+      "detail": "call:ChoiceField",
+      "examples": [
+        "documents.serialisers:CustomFieldSerializer:data_type",
+        "documents.serialisers:BulkEditSerializer:method",
+        "documents.serialisers:BulkDownloadSerializer:content"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 8,
+      "detail": "",
+      "examples": [
+        "paperless_testing.factories:CorrespondentFactory:Meta",
+        "paperless_testing.factories:DocumentTypeFactory:Meta",
+        "paperless_testing.factories:TagFactory:Meta"
+      ],
+      "note": "test fixtures are not transcoded",
+      "reason": "NestedClass",
+      "verdict": "inert"
+    },
+    {
+      "count": 8,
+      "detail": "attribute",
+      "examples": [
+        "paperless_mail.tests.factories:MailAccountFactory:imap_security",
+        "paperless_mail.tests.factories:MailAccountFactory:account_type",
+        "paperless_mail.tests.factories:MailRuleFactory:attachment_type"
+      ],
+      "note": "test code is not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 8,
+      "detail": "subscript",
+      "examples": [
+        "paperless_testing.factories:CorrespondentFactory:",
+        "paperless_testing.factories:DocumentTypeFactory:",
+        "paperless_testing.factories:TagFactory:"
+      ],
+      "note": "test fixtures are not transcoded",
+      "reason": "UnresolvedBase",
+      "verdict": "inert"
+    },
+    {
+      "count": 7,
+      "detail": "attribute",
+      "examples": [
+        "paperless_testing.factories:CorrespondentFactory:matching_algorithm",
+        "paperless_testing.factories:DocumentTypeFactory:matching_algorithm",
+        "paperless_testing.factories:TagFactory:matching_algorithm"
+      ],
+      "note": "test fixtures are not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 7,
+      "detail": "call:SerializerMethodField",
+      "examples": [
+        "documents.serialisers:TaskSerializerV9:task_name",
+        "documents.serialisers:TaskSerializerV9:task_file_name",
+        "documents.serialisers:TaskSerializerV9:type"
+      ],
+      "note": "",
+      "reason": "NonLiteralAssign",
+      "verdict": "triage"
+    },
+    {
+      "count": 6,
+      "detail": "",
+      "examples": [
+        "paperless.admin:PaperlessUserForm:Meta",
+        "paperless_mail.admin:MailAccountAdminForm:Meta",
+        "paperless_mail.admin:ProcessedMailAdmin:Meta"
+      ],
+      "note": "",
+      "reason": "NestedClass",
+      "verdict": "triage"
+    },
+    {
+      "count": 6,
+      "detail": "call:BooleanFilter",
+      "examples": [
+        "documents.filters:TagFilterSet:is_root",
+        "documents.filters:DocumentFilterSet:has_duplicates",
+        "documents.filters:DocumentFilterSet:is_tagged"
+      ],
+      "note": "django-filter arm: a filter is a facet of a list screen (structure oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 6,
+      "detail": "call:DateTimeField",
+      "examples": [
+        "documents.serialisers:DuplicateDocumentSummarySerializer:deleted_at",
+        "documents.serialisers:DocumentVersionInfoSerializer:added",
+        "documents.serialisers:PostDocumentSerializer:created"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 6,
+      "detail": "call:ObfuscatedPasswordField",
+      "examples": [
+        "paperless.serialisers:UserSerializer:password",
+        "paperless.serialisers:ProfileSerializer:password",
+        "paperless.serialisers:ApplicationConfigurationSerializer:llm_embedding_api_key"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 5,
+      "detail": "attribute",
+      "examples": [
+        "paperless.auth:HttpRemoteUserMiddleware:header",
+        "paperless.auth:PaperlessRemoteUserAuthentication:header",
+        "paperless.views:ApplicationConfigurationViewSet:queryset"
+      ],
+      "note": "",
+      "reason": "NonLiteralAssign",
+      "verdict": "triage"
+    },
+    {
+      "count": 5,
+      "detail": "call:Sequence",
+      "examples": [
+        "paperless_testing.factories:CorrespondentFactory:name",
+        "paperless_testing.factories:DocumentTypeFactory:name",
+        "paperless_testing.factories:TagFactory:name"
+      ],
+      "note": "test fixtures are not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 4,
+      "detail": "call:DateFilter",
+      "examples": [
+        "documents.filters:DocumentFilterSet:created__date__gt",
+        "documents.filters:DocumentFilterSet:created__date__gte",
+        "documents.filters:DocumentFilterSet:created__date__lt"
+      ],
+      "note": "django-filter arm: a filter is a facet of a list screen (structure oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 4,
+      "detail": "call:DictField",
+      "examples": [
+        "documents.serialisers:DocumentSelectionSerializer:filters",
+        "documents.serialisers:BulkEditSerializer:parameters",
+        "documents.serialisers:UiSettingsViewSerializer:settings"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 4,
+      "detail": "call:EffectiveContentFilter",
+      "examples": [
+        "documents.filters:DocumentFilterSet:content__istartswith",
+        "documents.filters:DocumentFilterSet:content__iendswith",
+        "documents.filters:DocumentFilterSet:content__icontains"
+      ],
+      "note": "django-filter arm: a filter is a facet of a list screen (structure oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 4,
+      "detail": "call:Faker",
+      "examples": [
+        "paperless_testing.factories:DocumentFactory:title",
+        "paperless_testing.factories:DocumentFactory:checksum",
+        "paperless_testing.factories:DocumentFactory:content"
+      ],
+      "note": "test fixtures are not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 4,
+      "detail": "call:Sequence",
+      "examples": [
+        "paperless_mail.tests.factories:MailAccountFactory:name",
+        "paperless_mail.tests.factories:MailAccountFactory:username",
+        "paperless_mail.tests.factories:MailRuleFactory:name"
+      ],
+      "note": "test code is not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 4,
+      "detail": "other_expr",
+      "examples": [
+        "paperless_testing.factories:DocumentFactory:correspondent",
+        "paperless_testing.factories:DocumentFactory:document_type",
+        "paperless_testing.factories:DocumentFactory:storage_path"
+      ],
+      "note": "test fixtures are not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 3,
+      "detail": "",
+      "examples": [
+        "paperless_mail.tests.factories:MailAccountFactory:Meta",
+        "paperless_mail.tests.factories:MailRuleFactory:Meta",
+        "paperless_mail.tests.factories:ProcessedMailFactory:Meta"
+      ],
+      "note": "test code is not transcoded",
+      "reason": "NestedClass",
+      "verdict": "inert"
+    },
+    {
+      "count": 3,
+      "detail": "binop",
+      "examples": [
+        "documents.tests.test_consumer:DummyParser:_ARCHIVE_SRC",
+        "documents.tests.utils:SampleDirMixin:SAMPLE_DIR",
+        "documents.tests.utils:SampleDirMixin:BARCODE_SAMPLE_DIR"
+      ],
+      "note": "test code is not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 3,
+      "detail": "call:CharField",
+      "examples": [
+        "documents.serialisers:TaskSerializerV10:task_type_display",
+        "documents.serialisers:TaskSerializerV10:trigger_source_display",
+        "documents.serialisers:TaskSerializerV10:status_display"
+      ],
+      "note": "",
+      "reason": "NonLiteralAssign",
+      "verdict": "triage"
+    },
+    {
+      "count": 3,
+      "detail": "call:CorrespondentField",
+      "examples": [
+        "paperless_mail.serialisers:MailRuleSerializer:assign_correspondent",
+        "documents.serialisers:DocumentSerializer:correspondent",
+        "documents.serialisers:WorkflowActionSerializer:assign_correspondent"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 3,
+      "detail": "call:DocumentTypeField",
+      "examples": [
+        "paperless_mail.serialisers:MailRuleSerializer:assign_document_type",
+        "documents.serialisers:DocumentSerializer:document_type",
+        "documents.serialisers:WorkflowActionSerializer:assign_document_type"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 3,
+      "detail": "call:JSONField",
+      "examples": [
+        "paperless.serialisers:ApplicationConfigurationSerializer:user_args",
+        "paperless.serialisers:ApplicationConfigurationSerializer:barcode_tag_mapping",
+        "documents.serialisers:PostDocumentSerializer:custom_fields"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 3,
+      "detail": "call:MultipleChoiceFilter",
+      "examples": [
+        "documents.filters:PaperlessTaskFilterSet:task_type",
+        "documents.filters:PaperlessTaskFilterSet:trigger_source",
+        "documents.filters:PaperlessTaskFilterSet:status"
+      ],
+      "note": "django-filter arm: a filter is a facet of a list screen (structure oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 3,
+      "detail": "call:SlugRelatedField",
+      "examples": [
+        "paperless.serialisers:UserSerializer:user_permissions",
+        "paperless.serialisers:GroupSerializer:permissions",
+        "paperless.serialisers:ProfileSerializer:auth_token"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 3,
+      "detail": "call:TagsField",
+      "examples": [
+        "paperless_mail.serialisers:MailRuleSerializer:assign_tags",
+        "documents.serialisers:DocumentSerializer:tags",
+        "documents.serialisers:WorkflowActionSerializer:assign_tags"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 3,
+      "detail": "call:_",
+      "examples": [
+        "paperless.apps:PaperlessConfig:verbose_name",
+        "paperless_mail.apps:PaperlessMailConfig:verbose_name",
+        "documents.apps:DocumentsConfig:verbose_name"
+      ],
+      "note": "label arm: the gettext verbose_name is the screen title",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 3,
+      "detail": "call:all",
+      "examples": [
+        "documents.views:DocumentViewSet:queryset",
+        "documents.views:ShareLinkBundleViewSet:queryset",
+        "documents.views:WorkflowTriggerViewSet:queryset"
+      ],
+      "note": "Django URL arm: a ViewSet's queryset names the model behind the route",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 3,
+      "detail": "call:prefetch_related",
+      "examples": [
+        "documents.views:SavedViewViewSet:queryset",
+        "documents.views:WorkflowActionViewSet:queryset",
+        "documents.views:WorkflowViewSet:queryset"
+      ],
+      "note": "Django URL arm: a ViewSet's queryset names the model behind the route",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 3,
+      "detail": "",
+      "examples": [
+        "paperless.settings.__init__::",
+        "paperless.settings.__init__::",
+        "paperless.settings.__init__::"
+      ],
+      "note": "settings arm, tuple-target form",
+      "reason": "NonNameAssignTarget",
+      "verdict": "melt"
+    },
+    {
+      "count": 3,
+      "detail": "subscript",
+      "examples": [
+        "paperless_mail.tests.factories:MailAccountFactory:",
+        "paperless_mail.tests.factories:MailRuleFactory:",
+        "paperless_mail.tests.factories:ProcessedMailFactory:"
+      ],
+      "note": "test code is not transcoded",
+      "reason": "UnresolvedBase",
+      "verdict": "inert"
+    },
+    {
+      "count": 2,
+      "detail": "call:CharFilter",
+      "examples": [
+        "documents.filters:PaperlessTaskFilterSet:name",
+        "documents.filters:PaperlessTaskFilterSet:result"
+      ],
+      "note": "django-filter arm: a filter is a facet of a list screen (structure oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 2,
+      "detail": "call:DateField",
+      "examples": [
+        "documents.serialisers:CorrespondentSerializer:last_correspondence",
+        "documents.serialisers:DocumentSerializer:created_date"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 2,
+      "detail": "call:DateTimeFilter",
+      "examples": [
+        "documents.filters:PaperlessTaskFilterSet:date_created_after",
+        "documents.filters:PaperlessTaskFilterSet:date_created_before"
+      ],
+      "note": "django-filter arm: a filter is a facet of a list screen (structure oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 2,
+      "detail": "call:FileField",
+      "examples": [
+        "documents.serialisers:PostDocumentSerializer:document",
+        "documents.serialisers:DocumentVersionSerializer:document"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 2,
+      "detail": "call:FloatField",
+      "examples": [
+        "documents.serialisers:TaskSummarySerializer:avg_duration_seconds",
+        "documents.serialisers:TaskSummarySerializer:avg_wait_time_seconds"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 2,
+      "detail": "call:LazyFunction",
+      "examples": [
+        "paperless_mail.tests.factories:ProcessedMailFactory:received",
+        "paperless_mail.tests.factories:ProcessedMailFactory:processed"
+      ],
+      "note": "test code is not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 2,
+      "detail": "call:PermissionSetSerializer",
+      "examples": [
+        "documents.serialisers:SetPermissionsSerializer:view",
+        "documents.serialisers:SetPermissionsSerializer:change"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 2,
+      "detail": "call:SetPermissionsSerializer",
+      "examples": [
+        "documents.serialisers:OwnedObjectSerializer:set_permissions",
+        "documents.serialisers:BulkEditObjectsSerializer:permissions"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 2,
+      "detail": "call:StoragePathField",
+      "examples": [
+        "documents.serialisers:DocumentSerializer:storage_path",
+        "documents.serialisers:WorkflowActionSerializer:assign_storage_path"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 2,
+      "detail": "call:SubFactory",
+      "examples": [
+        "paperless_mail.tests.factories:MailRuleFactory:account",
+        "paperless_mail.tests.factories:ProcessedMailFactory:rule"
+      ],
+      "note": "test code is not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 2,
+      "detail": "call:date",
+      "examples": [
+        "documents.tests.test_file_handling:TestPathDateLocalization:TEST_DATE",
+        "documents.tests.test_filters:TestDateLocalization:TEST_DATE"
+      ],
+      "note": "test code is not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 2,
+      "detail": "call:datetime",
+      "examples": [
+        "documents.tests.test_workflows:TestDateWorkflowLocalization:TEST_DATETIME",
+        "documents.tests.test_filters:TestDateLocalization:TEST_DATETIME"
+      ],
+      "note": "test code is not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 2,
+      "detail": "call:frozenset",
+      "examples": [
+        "documents.views:_TasksViewSetSchema:_UNPAGINATED_ACTIONS",
+        "documents.views:TasksViewSet:_STATUS_COUNT_EXCLUDED_FILTERS"
+      ],
+      "note": "",
+      "reason": "NonLiteralAssign",
+      "verdict": "triage"
+    },
+    {
+      "count": 2,
+      "detail": "other_expr",
+      "examples": [
+        "documents.tests.test_migration_sha256_checksums:TestSha256ChecksumDataMigration:ORIGINAL_CONTENT",
+        "documents.tests.test_migration_sha256_checksums:TestSha256ChecksumDataMigration:ARCHIVE_CONTENT"
+      ],
+      "note": "test code is not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 1,
+      "detail": "",
+      "examples": [
+        "paperless_testing.typed_factory::T"
+      ],
+      "note": "test fixtures are not transcoded",
+      "reason": "ModuleConstant",
+      "verdict": "inert"
+    },
+    {
+      "count": 1,
+      "detail": "binop",
+      "examples": [
+        "documents.views:DocumentOperationPermissionMixin:METHOD_NAMES_REQUIRING_TRIGGER_SOURCE"
+      ],
+      "note": "",
+      "reason": "NonLiteralAssign",
+      "verdict": "triage"
+    },
+    {
+      "count": 1,
+      "detail": "call:AccountField",
+      "examples": [
+        "paperless_mail.serialisers:MailRuleSerializer:account"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:BasicUserSerializer",
+      "examples": [
+        "documents.serialisers:NotesSerializer:user"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:CustomFieldInstanceSerializer",
+      "examples": [
+        "documents.serialisers:DocumentSerializer:custom_fields"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:CustomFieldQueryFilter",
+      "examples": [
+        "documents.filters:DocumentFilterSet:custom_field_query"
+      ],
+      "note": "django-filter arm: a filter is a facet of a list screen (structure oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:CustomFieldsFilter",
+      "examples": [
+        "documents.filters:DocumentFilterSet:custom_fields__icontains"
+      ],
+      "note": "django-filter arm: a filter is a facet of a list screen (structure oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:EmailField",
+      "examples": [
+        "paperless.serialisers:ProfileSerializer:email"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:Faker",
+      "examples": [
+        "paperless_mail.tests.factories:ProcessedMailFactory:subject"
+      ],
+      "note": "test code is not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 1,
+      "detail": "call:Filter",
+      "examples": [
+        "documents.filters:ShareLinkBundleFilterSet:documents"
+      ],
+      "note": "django-filter arm: a filter is a facet of a list screen (structure oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:InboxFilter",
+      "examples": [
+        "documents.filters:DocumentFilterSet:is_in_inbox"
+      ],
+      "note": "django-filter arm: a filter is a facet of a list screen (structure oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:LazyAttribute",
+      "examples": [
+        "paperless_testing.factories:StoragePathFactory:path"
+      ],
+      "note": "test fixtures are not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 1,
+      "detail": "call:LazyFunction",
+      "examples": [
+        "paperless_testing.factories:PaperlessTaskFactory:input_data"
+      ],
+      "note": "test fixtures are not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 1,
+      "detail": "call:ListField",
+      "examples": [
+        "documents.serialisers:TaskSerializerV10:related_document_ids"
+      ],
+      "note": "",
+      "reason": "NonLiteralAssign",
+      "verdict": "triage"
+    },
+    {
+      "count": 1,
+      "detail": "call:MimeTypeFilter",
+      "examples": [
+        "documents.filters:DocumentFilterSet:mime_type"
+      ],
+      "note": "django-filter arm: a filter is a facet of a list screen (structure oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:MultiSelectField",
+      "examples": [
+        "documents.models:WorkflowTrigger:sources"
+      ],
+      "note": "",
+      "reason": "NonLiteralAssign",
+      "verdict": "triage"
+    },
+    {
+      "count": 1,
+      "detail": "call:MultipleChoiceField",
+      "examples": [
+        "documents.serialisers:WorkflowTriggerSerializer:sources"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:NotesSerializer",
+      "examples": [
+        "documents.serialisers:DocumentSerializer:notes"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:Password",
+      "examples": [
+        "paperless_testing.factories:UserFactory:password"
+      ],
+      "note": "test fixtures are not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 1,
+      "detail": "call:ReadWriteSerializerMethodField",
+      "examples": [
+        "documents.serialisers:CustomFieldInstanceSerializer:value"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:SavedViewFilterRuleSerializer",
+      "examples": [
+        "documents.serialisers:SavedViewSerializer:filter_rules"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:SharedByUser",
+      "examples": [
+        "documents.filters:DocumentFilterSet:shared_by__id"
+      ],
+      "note": "django-filter arm: a filter is a facet of a list screen (structure oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:SocialAccountSerializer",
+      "examples": [
+        "paperless.serialisers:ProfileSerializer:social_accounts"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:TitleContentFilter",
+      "examples": [
+        "documents.filters:DocumentFilterSet:title_content"
+      ],
+      "note": "django-filter arm: a filter is a facet of a list screen (structure oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:WorkflowActionEmailSerializer",
+      "examples": [
+        "documents.serialisers:WorkflowActionSerializer:email"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:WorkflowActionSerializer",
+      "examples": [
+        "documents.serialisers:WorkflowSerializer:actions"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:WorkflowActionWebhookSerializer",
+      "examples": [
+        "documents.serialisers:WorkflowActionSerializer:webhook"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:WorkflowTriggerSerializer",
+      "examples": [
+        "documents.serialisers:WorkflowSerializer:triggers"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:_TasksViewSetSchema",
+      "examples": [
+        "documents.views:TasksViewSet:schema"
+      ],
+      "note": "",
+      "reason": "NonLiteralAssign",
+      "verdict": "triage"
+    },
+    {
+      "count": 1,
+      "detail": "call:all",
+      "examples": [
+        "documents.tests.test_permitted_objects_filter:_DummyView:queryset"
+      ],
+      "note": "test code is not transcoded",
+      "reason": "NonLiteralAssign",
+      "verdict": "inert"
+    },
+    {
+      "count": 1,
+      "detail": "call:all",
+      "examples": [
+        "documents.views:UiSettingsView:queryset"
+      ],
+      "note": "",
+      "reason": "NonLiteralAssign",
+      "verdict": "triage"
+    },
+    {
+      "count": 1,
+      "detail": "call:compile",
+      "examples": [
+        "documents.plugins.date_parsing.regex_parser:RegexDateParserPlugin:DATE_REGEX"
+      ],
+      "note": "",
+      "reason": "NonLiteralAssign",
+      "verdict": "triage"
+    },
+    {
+      "count": 1,
+      "detail": "call:exclude",
+      "examples": [
+        "documents.views:TrashView:queryset"
+      ],
+      "note": "",
+      "reason": "NonLiteralAssign",
+      "verdict": "triage"
+    },
+    {
+      "count": 1,
+      "detail": "call:frozenset",
+      "examples": [
+        "documents.serialisers:DocumentUpdateFieldsModelSerializer:stale_update_excluded_fields"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:none",
+      "examples": [
+        "documents.views:TasksViewSet:queryset"
+      ],
+      "note": "Django URL arm: a ViewSet's queryset names the model behind the route",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:object",
+      "examples": [
+        "paperless.views:UserViewSet:_BOOL_NOT_PROVIDED"
+      ],
+      "note": "",
+      "reason": "NonLiteralAssign",
+      "verdict": "triage"
+    },
+    {
+      "count": 1,
+      "detail": "call:select_related",
+      "examples": [
+        "documents.views:ShareLinkViewSet:queryset"
+      ],
+      "note": "Django URL arm: a ViewSet's queryset names the model behind the route",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "call:tuple",
+      "examples": [
+        "documents.serialisers:BulkEditSerializer:LEGACY_DOCUMENT_ACTION_METHODS"
+      ],
+      "note": "DRF serializer arm: serializers.<Kind>(...) is a field of the JSON API (value oracle)",
+      "reason": "NonLiteralAssign",
+      "verdict": "melt"
+    },
+    {
+      "count": 1,
+      "detail": "binop",
+      "examples": [
+        "documents.serialisers:DocumentSerializer:root_document"
+      ],
+      "note": "ruff PlainDrillConfig::unwrap_optional_annotation (on): `T | None` reads as T; a chained union `A | B | None` stays unread on purpose",
+      "reason": "UnresolvedAnnotation",
+      "verdict": "melt"
+    }
+  ],
+  "residuals": 1204,
+  "totals": {
+    "inert": 185,
+    "melt": 705,
+    "triage": 314
+  },
+  "version": 1
+}

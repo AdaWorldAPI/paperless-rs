@@ -17,6 +17,14 @@ its siblings, which paid for them.
 > service on its next deploy. The section below (§ Status) predates the
 > supersession; read it as history, not as the current shape of the running
 > service.
+>
+> **⊘ SUPERSEDED IN TURN (2026-11-30): paperless-rs is the paperless-ngx
+> transcode consumer** (decision D1 in `docs/PAPERLESS-NGX-TRANSCODE-PLAN.md`),
+> the way openproject-nexgen-rs is for OpenProject. `tesseract-paperless-web`
+> keeps running in production until this repo reaches parity; intake and OCR
+> are consumed from tesseract-rs by git, never copied. The harvest lives in
+> `crates/paperless-harvest` and writes `codegraph/harvest/`. Read the plan
+> before working here.
 
 ## What this is
 

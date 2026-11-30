@@ -1,0 +1,27 @@
+{
+  "app": "paperless",
+  "unread": [
+    {
+      "reason": "ruff_python_spo reads no urlpatterns and no DRF router registrations; ruff's only route reader (ruff_python_dto_check::extractors::routes) reads Flask @bp.route",
+      "remedy": "Django URL arm on ruff_python_spo emitting RoutesTo / RouteScope",
+      "source": "src/paperless/urls.py",
+      "source_present": true,
+      "stratum": "backend-routes"
+    },
+    {
+      "reason": "ruff has no TypeScript frontend",
+      "remedy": "Angular arm walking the TypeScript AST of the Routes table: path, component, redirectTo, canActivate, requiredPermission (plan D2)",
+      "source": "src-ui/src/app/app-routing.module.ts",
+      "source_present": true,
+      "stratum": "frontend-routes"
+    },
+    {
+      "reason": "routerLink attributes in Angular templates are not read",
+      "remedy": "the same Angular arm, second shape: routerLink in *.component.html",
+      "source": "src-ui/src/app",
+      "source_present": true,
+      "stratum": "frontend-click-edges"
+    }
+  ],
+  "version": 1
+}
