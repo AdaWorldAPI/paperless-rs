@@ -19,7 +19,7 @@
     "NestedClass": 102,
     "NonLiteralAssign": 401,
     "NonNameAssignTarget": 17,
-    "UnresolvedAnnotation": 59,
+    "UnresolvedAnnotation": 1,
     "UnresolvedBase": 88
   },
   "root": "src",
