@@ -23,8 +23,10 @@ sha2.workspace = true
 # whose whole proposition is that it has no C in it.
 tantivy = { workspace = true }
 
+[dev-dependencies]
 # The semantic consumer. Standalone crate inside the lance-graph checkout; its
 # only dependency is the zero-dep contract crate, so this edge is light.
+# Used only by the probe examples.
 deepnsm-v2 = { workspace = true }
 
 [lints.rust]
