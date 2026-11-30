@@ -8,16 +8,16 @@
       "models_without_fields": 0
     },
     "plain": {
-      "fields": 842,
+      "fields": 1104,
       "functions": 4797,
       "models": 1179,
-      "models_without_fields": 881
+      "models_without_fields": 863
     }
   },
   "plain_residuals": {
     "ModuleConstant": 595,
     "NestedClass": 102,
-    "NonLiteralAssign": 663,
+    "NonLiteralAssign": 401,
     "NonNameAssignTarget": 17,
     "UnresolvedAnnotation": 59,
     "UnresolvedBase": 88

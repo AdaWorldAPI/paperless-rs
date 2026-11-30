@@ -2,13 +2,6 @@
   "app": "paperless",
   "unread": [
     {
-      "reason": "ruff_python_spo reads Odoo fields (fields.K) and literal class constants; Django fields (models.CharField, models.ForeignKey, models.ManyToManyField) escape as NonLiteralAssign",
-      "remedy": "Django model arm on ruff_python_spo: models.<Field>(...) -> Field with field_type, target and relation_kind",
-      "source": "src/documents/models.py",
-      "source_present": true,
-      "stratum": "django-model-fields"
-    },
-    {
       "reason": "ruff_python_spo reads no urlpatterns and no DRF router registrations; ruff's only route reader (ruff_python_dto_check::extractors::routes) reads Flask @bp.route",
       "remedy": "Django URL arm on ruff_python_spo emitting RoutesTo / RouteScope",
       "source": "src/paperless/urls.py",

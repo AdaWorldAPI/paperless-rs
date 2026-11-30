@@ -73,15 +73,6 @@ pub struct Stratum {
 /// paperless-ngx `6ce43be` before it was written here (see the plan).
 pub const UNREAD: &[Stratum] = &[
     Stratum {
-        name: "django-model-fields",
-        source: "src/documents/models.py",
-        reason: "ruff_python_spo reads Odoo fields (fields.K) and literal class \
-                 constants; Django fields (models.CharField, models.ForeignKey, \
-                 models.ManyToManyField) escape as NonLiteralAssign",
-        remedy: "Django model arm on ruff_python_spo: models.<Field>(...) -> Field \
-                 with field_type, target and relation_kind",
-    },
-    Stratum {
         name: "backend-routes",
         source: "src/paperless/urls.py",
         reason: "ruff_python_spo reads no urlpatterns and no DRF router \
@@ -108,17 +99,29 @@ pub const UNREAD: &[Stratum] = &[
 pub struct Harvest {
     /// The model-shaped extractor (`ruff_python_spo::extract_with`).
     pub models: ModelGraph,
-    /// The plain-Python extractor (`ruff_python_spo::extract_plain_with_residuals`).
+    /// The plain-Python extractor with Django model fields read
+    /// ([`config`]).
     pub plain: ModelGraph,
     /// Plain-extractor residuals, counted per reason.
     pub plain_residuals: BTreeMap<String, usize>,
+}
+
+/// The plain extractor's config for paperless-ngx: Django model fields
+/// (`models.<Kind>(...)`) are read as fields.
+#[must_use]
+pub fn config() -> ruff_python_spo::PlainDrillConfig {
+    ruff_python_spo::PlainDrillConfig {
+        django_model_fields: true,
+        ..ruff_python_spo::PlainDrillConfig::default()
+    }
 }
 
 /// Run both extractors over `src` (paperless-ngx's `src/` directory).
 #[must_use]
 pub fn harvest(src: &Path) -> Harvest {
     let models = ruff_python_spo::extract_with(src, NAMESPACE);
-    let (plain, residuals) = ruff_python_spo::extract_plain_with_residuals(src, NAMESPACE);
+    let (plain, residuals) =
+        ruff_python_spo::extract_plain_tree_with_config(src, NAMESPACE, config());
     let mut plain_residuals = BTreeMap::new();
     for r in residuals {
         *plain_residuals
@@ -198,12 +201,40 @@ mod tests {
                 .clone()
         };
         assert_eq!(by("backend-routes")["source_present"], true);
-        assert_eq!(by("backend-routes")["reason"], UNREAD[1].reason);
+        assert_eq!(by("backend-routes")["reason"], UNREAD[0].reason);
         assert_eq!(by("frontend-routes")["source_present"], false);
         assert_eq!(
             by("frontend-routes")["reason"],
             "source missing from the checkout"
         );
+    }
+
+    #[test]
+    fn django_model_fields_are_read() {
+        let root = scratch("django");
+        std::fs::write(
+            root.join("models.py"),
+            "from django.db import models\n\nclass Tag(models.Model):\n    \
+             name = models.CharField(max_length=128)\n    \
+             owner = models.ForeignKey(User, null=True, on_delete=models.SET_NULL)\n",
+        )
+        .expect("write");
+        let h = harvest(&root);
+        let tag = h
+            .plain
+            .models
+            .iter()
+            .find(|m| m.name == "models_Tag")
+            .expect("Tag");
+        assert_eq!(tag.fields.len(), 2);
+        let owner = tag
+            .fields
+            .iter()
+            .find(|f| f.name == "owner")
+            .expect("owner");
+        assert_eq!(owner.relation_kind.as_deref(), Some("many2one"));
+        assert_eq!(owner.target.as_deref(), Some("User"));
+        assert!(!h.plain_residuals.contains_key("NonLiteralAssign"));
     }
 
     #[test]
