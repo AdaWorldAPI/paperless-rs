@@ -1,11 +1,14 @@
 [toolchain]
-channel = "1.97.1"
-# Matches the workspace-wide pin (lance-graph #896's lance-9 / Rust-1.97.1
-# sweep; tesseract-rs, OGAR, ruff, MedCare-rs and woa-rs all pin 1.97.1).
-# This repo depends on those crates by GIT rev, so its toolchain must be at
-# least theirs: `ogar-vocab` requires 1.95 and this workspace requires
-# 1.97.1, and a container defaulting to an older `stable` fails resolution
-# with a rustc-version error rather than anything informative.
+channel = "1.100.1"
+# Bump log (newest last):
+#   1.97.1   lance-graph #896's lance-9 sweep.
+#   1.100.1  2026-11-30: workspace-wide 1.100.1 sweep (lance-graph, OGAR,
+#            ndarray, tesseract-rs, MedCare-rs). Required: OGAR declares
+#            rust-version 1.100.1, so `ogar-vocab` refuses an older rustc.
+#
+# This repo depends on those crates by git, so its toolchain must be at least
+# theirs. A container defaulting to an older `stable` fails resolution with a
+# rustc-version error rather than anything informative.
 #
 # The file makes bare `cargo` in this checkout resolve to the reviewed
 # toolchain — the drift shape #896 caught was pinning only in prose, CI

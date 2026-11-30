@@ -59,10 +59,11 @@ load-bearing here and expensive to retrofit:
 
 ## Dependency wiring — git + `[patch]`, never path deps
 
-Siblings are wired by **git with fixed `rev` pins**, so this repo builds
-standalone from a bare clone and the Dockerfile needs no sibling-clone step.
-Branch refs are forbidden: a floating ref makes a build unreproducible and
-silently changes what a measurement measured.
+Siblings are wired by **git**, so this repo builds standalone from a bare
+clone and the Dockerfile needs no sibling-clone step. Internal repos are never
+pinned: they float on their default branch (ndarray and tesseract-rs `master`,
+the rest `main`), and no `Cargo.lock` is committed (it is gitignored), so
+every build resolves their current heads. Only a fork of an external project keeps a `rev`.
 
 **The trap, and the whole reason the `[patch]` sections exist** (woa-rs hit it
 first and documents it in its own `Cargo.toml`): crates *inside* those repos
@@ -108,8 +109,8 @@ a confusing "failed to load source", not a clear error.
 
 ## Toolchain
 
-Pinned `1.97.1` in `rust-toolchain.toml`, matching the workspace-wide sweep
-(lance-graph #896). Bare `cargo` in this checkout resolves to it. Never
+Pinned in `rust-toolchain.toml` (its `channel` line; the bump log there says
+why each bump happened). Bare `cargo` in this checkout resolves to it. Never
 auto-track `stable`; bump explicitly with the gates green.
 
 ## Layout
