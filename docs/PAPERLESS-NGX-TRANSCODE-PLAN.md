@@ -104,6 +104,39 @@ Rules the tiers keep:
   becomes a new version whose parent is the version that was pushed, and a
   mismatch with the head is a conflict, not an overwrite.
 
+## 5c. Search: native Tantivy, fed from Lance rows, labels by codebook
+
+paperless-ngx already searches with Tantivy, through `tantivy-py` 0.26
+(`src/documents/search/`). Goal (2026-11-30): the same search inside Rust
+with no serialization, on lance-graph, keeping label lookup through a
+codebook and Tantivy. `crates/paperless-search` is the first slice.
+
+| | paperless-ngx | paperless-search |
+| --- | --- | --- |
+| Document fed to Tantivy | a Python `tantivy.Document`, each field copied in (title 3×, content 3×) | [`ArrowDoc`]: one row of the record batch Lance returns; every text value is a `&str` into the Arrow buffer. The fork's segment writer indexes any `Document` without converting it |
+| Stored fields | every public field `stored=True`: a second copy of all text and label names | none; a hit is read from the `id` fast column, snippets are cut from the text read back from Lance |
+| Labels in a document | names (`tag`, `correspondent`, ...) plus bigram twins; a rename reindexes every carrying document | `LabelId` terms; names live once in lance-graph `Codebook`s (≤255 per family, a full kind continues in a new family) |
+| Label lookup | through the document fields | exact through the `LabelBook` (codebook), by text through a `LabelIndex` (stemmed words, whitespace chunks, CJK bigrams) built from the label table |
+| Analyzers | `paperless_text`, `simple_analyzer`, `simple_search_analyzer`, `bigram_analyzer` | the same chains on the AdaWorldAPI fork; the CJK bigrams are produced over the runs in place instead of over a joined copy (equal to `ngram(2,2)` over `" ".join(runs)`, tested) |
+| Autocomplete | words extracted in Python, one value each | the content column indexed again with the same simple → lowercase → ascii_fold chain |
+| Permission filter | no owner ∨ owner ∨ viewer ∨ viewer group | the same four clauses |
+
+Not built yet, in order:
+
+1. **Lance wiring.** The document and label tables as Lance datasets on
+   `volume01` (`DocIndex::batch_schema()`, `LabelBook::schema()`), read as
+   record batches into the index; the codebook's own Lance persistence is a
+   named lance-graph gap (`codebook.rs` header) that this table fills on the
+   consumer side.
+2. **Renaming a label.** `Codebook` has `intern` and no relabel; a rename
+   needs `Codebook::relabel(index, name)` in lance-graph-contract.
+3. **Query language.** `DocQuery::text` uses Tantivy's parser; paperless-ngx's
+   `_query.py` (whoosh-compat syntax, field aliases, date ranges, CJK routing)
+   is the next arm.
+4. **`notes`, `custom_fields`** (JSON fields) and sorting by label name.
+5. **NFC.** paperless-ngx NFC-normalizes text on the way in; here that
+   belongs to intake, so Lance holds NFC text and the index reads it as is.
+
 ## 6. Phases
 
 1. **Harvest.** Run `ruff_python_spo` over `src/`; write

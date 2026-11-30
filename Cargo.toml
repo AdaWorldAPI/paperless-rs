@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/paperless-kv", "crates/paperless-intake", "crates/paperless-token", "crates/paperless-harvest"]
+members = ["crates/paperless-kv", "crates/paperless-intake", "crates/paperless-token", "crates/paperless-harvest", "crates/paperless-search"]
 
 [workspace.package]
 version = "0.0.1"
@@ -81,6 +81,11 @@ sha2 = { version = "0.10", default-features = false }
 ruff_python_spo = { git = "https://github.com/AdaWorldAPI/ruff", branch = "main" }
 ruff_spo_triplet = { git = "https://github.com/AdaWorldAPI/ruff", branch = "main" }
 serde_json = "1"
+# Arrow, in lockstep with the lance family (lance 14 / lancedb 0.41 /
+# datafusion 54 / arrow 58). paperless-search reads the record batches Lance
+# returns; it indexes their string buffers in place.
+arrow-array = "58"
+arrow-schema = "58"
 
 [patch."https://github.com/AdaWorldAPI/tesseract-rs"]
 ogar-vocab = { git = "https://github.com/AdaWorldAPI/OGAR", branch = "main" }

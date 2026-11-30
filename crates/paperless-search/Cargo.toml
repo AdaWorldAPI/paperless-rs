@@ -1,0 +1,18 @@
+[package]
+name = "paperless-search"
+description = "paperless-ngx full-text search on native Tantivy: documents fed from Arrow rows without copying text, labels addressed by a lance-graph codebook."
+version.workspace = true
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+tantivy = { workspace = true, features = ["mmap", "stemmer", "lz4-compression"] }
+lance-graph-contract = { workspace = true }
+arrow-array = { workspace = true }
+arrow-schema = { workspace = true }
+regex = "1"
+
+[dev-dependencies]
+tempfile = "3"
