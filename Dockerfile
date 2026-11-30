@@ -25,6 +25,9 @@
 # `tesseract-paperless-web` binary, exactly as
 # `tesseract-rs/crates/tesseract-paperless-web/Dockerfile` does, just from a
 # fresh clone rather than a build context that already contains the repo.
+# This is the image the production service (ocr.msgraph.de) runs. Keep the
+# runtime stage (copied files, ENV) identical to that Dockerfile: a variable
+# set there and missing here changes where production writes its data.
 # This exists so that whatever Railway service is configured to build from
 # THIS repo gets a real, working archive on its next deploy, without needing
 # to be repointed at a different GitHub repo in the Railway dashboard.
@@ -49,9 +52,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /src
 
-# Pin every clone for a reproducible build. Unset = each repo's default
-# branch (what CI uses). Bump these deliberately, in a reviewed change, not
-# by letting a branch ref float.
+# Internal repositories float: unset = each repo's default branch, so every
+# deployment builds the current heads (no internal pins). Set a ref only to
+# build a branch on purpose, for example to try a PR before it merges.
 ARG TESSERACT_RS_REF=""
 ARG LANCE_GRAPH_REF=""
 ARG NDARRAY_REF=""
@@ -124,6 +127,10 @@ USER appuser
 ENV MODEL_DIR=/app/model
 ENV ARCHIVE_URI=/app/data/archive.lance
 ENV SEARCH_INDEX_DIR=/app/data/search_index
+# The uploaded originals (one file per SHA-256). On the volume with the archive,
+# like tesseract-rs's own image: unset, the binary falls back to ./blobs under
+# the root-owned /app, which appuser cannot create and a redeploy would lose.
+ENV BLOB_DIR=/app/data/blobs
 ENV DEEPNSM_VOCAB_DIR=/app/word_frequency
 # Branding is optional and set on the Railway service, not here, so one image
 # serves branded and unbranded deployments alike. Unset = the unbranded archive.
