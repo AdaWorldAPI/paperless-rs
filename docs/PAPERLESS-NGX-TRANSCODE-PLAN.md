@@ -145,6 +145,10 @@ Not built yet, in order:
 2. **Arms.** Angular route + `routerLink` arm, Django `urlpatterns`/DRF arm:
    each is vocab → arm → digest section, with a neutral fixture in ruff.
 3. **Klickwege digest.** Golden structure oracle in this repo.
+   (2026-12-04: the frontend half is read by the AdaWorldAPI codegraph fork
+   instead of a new ruff arm: `codegraph/harvest/klickwege-paperless.json`,
+   gap in `docs/KLICKWEGE-GAP.md`. Still unread: route permissions,
+   redirects, Django URLs.)
 4. **Mint.** Run the class proposer; gate each candidate on three axes
    (5+3 council for ambiguous ones); mint in `ogar-vocab`.
 5. **Render.** askama frame + a2ui-rs over the minted ClassViews, RBAC mask

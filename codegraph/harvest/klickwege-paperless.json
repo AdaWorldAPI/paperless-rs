@@ -1,0 +1,579 @@
+{
+  "version": 1,
+  "app": "paperless",
+  "source": {
+    "repo": "paperless-ngx",
+    "rev": "fc2c32d",
+    "read": [
+      "src",
+      "src-ui"
+    ]
+  },
+  "reader": {
+    "tool": "AdaWorldAPI/codegraph",
+    "rev": "f72c9d2",
+    "command": "codegraph init <copy of src,src-ui>"
+  },
+  "screens": [
+    {
+      "route": "/",
+      "line": 33,
+      "component": "AppFrameComponent",
+      "layout": null
+    },
+    {
+      "route": "/dashboard",
+      "line": 38,
+      "component": "DashboardComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/documents",
+      "line": 45,
+      "component": "DocumentListComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/view/:id",
+      "line": 58,
+      "component": "DocumentListComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/documents/:id",
+      "line": 71,
+      "component": "DocumentDetailComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/documents/:id/:section",
+      "line": 83,
+      "component": "DocumentDetailComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/asn/:id",
+      "line": 95,
+      "component": "DocumentAsnComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/attributes",
+      "line": 107,
+      "component": "DocumentAttributesComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/attributes/:section",
+      "line": 128,
+      "component": "DocumentAttributesComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/logs",
+      "line": 179,
+      "component": "LogsComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/trash",
+      "line": 188,
+      "component": "TrashComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/settings",
+      "line": 213,
+      "component": "SettingsComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/settings/:section",
+      "line": 226,
+      "component": "SettingsComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/config",
+      "line": 239,
+      "component": "ConfigComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/tasks",
+      "line": 251,
+      "component": "TasksComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/workflows",
+      "line": 268,
+      "component": "WorkflowsComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/ocr-templates",
+      "line": 280,
+      "component": "OcrTemplatesComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/mail",
+      "line": 292,
+      "component": "MailComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/usersgroups",
+      "line": 304,
+      "component": "UsersAndGroupsComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/savedviews",
+      "line": 316,
+      "component": "SavedViewsComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/share-links",
+      "line": 328,
+      "component": "ShareLinksComponent",
+      "layout": "AppFrameComponent"
+    },
+    {
+      "route": "/404",
+      "line": 348,
+      "component": "NotFoundComponent",
+      "layout": null
+    }
+  ],
+  "transitions": [
+    {
+      "file": "src-ui/src/app/app.component.ts",
+      "from": "AppComponent::ngOnInit",
+      "from_kind": "method",
+      "to": "/dashboard",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/app.component.ts",
+      "from": "AppComponent::ngOnInit",
+      "from_kind": "method",
+      "to": "/documents",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/app.component.ts",
+      "from": "AppComponent::ngOnInit",
+      "from_kind": "method",
+      "to": "/documents/:id",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/app.component.ts",
+      "from": "AppComponent::ngOnInit",
+      "from_kind": "method",
+      "to": "/settings",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/admin/settings/settings.component.ts",
+      "from": "SettingsComponent::onNavChange",
+      "from_kind": "method",
+      "to": "/settings/:section",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/admin/tasks/tasks.component.ts",
+      "from": "TasksComponent",
+      "from_kind": "class",
+      "to": "/documents/:id",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/admin/tasks/tasks.component.ts",
+      "from": "TasksComponent::openDuplicateDocument",
+      "from_kind": "method",
+      "to": "/documents/:id/:section",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/admin/trash/trash.component.ts",
+      "from": "TrashComponent::restore",
+      "from_kind": "method",
+      "to": "/documents/:id",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/app-frame/app-frame.component.ts",
+      "from": "AppFrameComponent",
+      "from_kind": "class",
+      "to": "/dashboard",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/app-frame/app-frame.component.ts",
+      "from": "AppFrameComponent",
+      "from_kind": "class",
+      "to": "/settings",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/app-frame/app-frame.component.ts",
+      "from": "AppFrameComponent::closeAll",
+      "from_kind": "method",
+      "to": "/",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/app-frame/app-frame.component.ts",
+      "from": "AppFrameComponent::closeDocument",
+      "from_kind": "method",
+      "to": "/",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/chat/chat/chat.component.ts",
+      "from": "ChatComponent",
+      "from_kind": "class",
+      "to": "/documents/:id",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/common/custom-field-display/custom-field-display.component.ts",
+      "from": "CustomFieldDisplayComponent",
+      "from_kind": "class",
+      "to": "/documents/:id",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/common/input/document-link/document-link.component.ts",
+      "from": "DocumentLinkComponent",
+      "from_kind": "class",
+      "to": "/documents/:id",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/common/upload-status-tray/upload-status-tray.component.ts",
+      "from": "UploadStatusTrayComponent",
+      "from_kind": "class",
+      "to": "/documents/:id",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/dashboard/dashboard.component.ts",
+      "from": "DashboardComponent",
+      "from_kind": "class",
+      "to": "/documents",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/dashboard/widgets/saved-view-widget/saved-view-widget.component.ts",
+      "from": "SavedViewWidgetComponent",
+      "from_kind": "class",
+      "to": "/documents/:id",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/dashboard/widgets/saved-view-widget/saved-view-widget.component.ts",
+      "from": "SavedViewWidgetComponent",
+      "from_kind": "class",
+      "to": "/documents/:id/:section",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/dashboard/widgets/saved-view-widget/saved-view-widget.component.ts",
+      "from": "SavedViewWidgetComponent::openDocumentDetail",
+      "from_kind": "method",
+      "to": "/documents/:id",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/dashboard/widgets/saved-view-widget/saved-view-widget.component.ts",
+      "from": "SavedViewWidgetComponent::showAll",
+      "from_kind": "method",
+      "to": "/documents",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/dashboard/widgets/saved-view-widget/saved-view-widget.component.ts",
+      "from": "SavedViewWidgetComponent::showAll",
+      "from_kind": "method",
+      "to": "/view/:id",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/dashboard/widgets/statistics-widget/statistics-widget.component.ts",
+      "from": "StatisticsWidgetComponent",
+      "from_kind": "class",
+      "to": "/documents",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/document-asn/document-asn.component.ts",
+      "from": "DocumentAsnComponent::ngOnInit",
+      "from_kind": "method",
+      "to": "/404",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-asn/document-asn.component.ts",
+      "from": "DocumentAsnComponent::ngOnInit",
+      "from_kind": "method",
+      "to": "/documents/:id",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-detail/document-detail.component.ts",
+      "from": "DocumentDetailComponent",
+      "from_kind": "class",
+      "to": "/documents/:id/:section",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/document-detail/document-detail.component.ts",
+      "from": "DocumentDetailComponent::close",
+      "from_kind": "method",
+      "to": "/dashboard",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-detail/document-detail.component.ts",
+      "from": "DocumentDetailComponent::close",
+      "from_kind": "method",
+      "to": "/documents",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-detail/document-detail.component.ts",
+      "from": "DocumentDetailComponent::close",
+      "from_kind": "method",
+      "to": "/view/:id",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-detail/document-detail.component.ts",
+      "from": "DocumentDetailComponent::discard",
+      "from_kind": "method",
+      "to": "/404",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-detail/document-detail.component.ts",
+      "from": "DocumentDetailComponent::loadDocument",
+      "from_kind": "method",
+      "to": "/404",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-detail/document-detail.component.ts",
+      "from": "DocumentDetailComponent::loadDocument",
+      "from_kind": "method",
+      "to": "/documents/:id/:section",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-detail/document-detail.component.ts",
+      "from": "DocumentDetailComponent::nextDoc",
+      "from_kind": "method",
+      "to": "/documents/:id",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-detail/document-detail.component.ts",
+      "from": "DocumentDetailComponent::ngOnInit",
+      "from_kind": "method",
+      "to": "/documents/:id/:section",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-detail/document-detail.component.ts",
+      "from": "DocumentDetailComponent::onNavChange",
+      "from_kind": "method",
+      "to": "/documents/:id/:section",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-detail/document-detail.component.ts",
+      "from": "DocumentDetailComponent::previousDoc",
+      "from_kind": "method",
+      "to": "/documents/:id",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-detail/document-detail.component.ts",
+      "from": "DocumentDetailComponent::saveEditNext",
+      "from_kind": "method",
+      "to": "/documents/:id",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-list/bulk-editor/bulk-editor.component.ts",
+      "from": "BulkEditorComponent::manageShareLinkBundles",
+      "from_kind": "method",
+      "to": "/share-links",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-list/document-card-large/document-card-large.component.ts",
+      "from": "DocumentCardLargeComponent",
+      "from_kind": "class",
+      "to": "/documents/:id",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/document-list/document-card-large/document-card-large.component.ts",
+      "from": "DocumentCardLargeComponent",
+      "from_kind": "class",
+      "to": "/documents/:id/:section",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/document-list/document-card-small/document-card-small.component.ts",
+      "from": "DocumentCardSmallComponent",
+      "from_kind": "class",
+      "to": "/documents/:id",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/document-list/document-card-small/document-card-small.component.ts",
+      "from": "DocumentCardSmallComponent",
+      "from_kind": "class",
+      "to": "/documents/:id/:section",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/document-list/document-list.component.ts",
+      "from": "DocumentListComponent",
+      "from_kind": "class",
+      "to": "/documents/:id",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/document-list/document-list.component.ts",
+      "from": "DocumentListComponent",
+      "from_kind": "class",
+      "to": "/documents/:id/:section",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/document-list/document-list.component.ts",
+      "from": "DocumentListComponent",
+      "from_kind": "class",
+      "to": "/savedviews",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/document-list/document-list.component.ts",
+      "from": "DocumentListComponent::ngOnInit",
+      "from_kind": "method",
+      "to": "/404",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/document-list/document-list.component.ts",
+      "from": "DocumentListComponent::openDocumentDetail",
+      "from_kind": "method",
+      "to": "/documents/:id",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/manage/document-attributes/document-attributes.component.ts",
+      "from": "DocumentAttributesComponent::ngOnInit",
+      "from_kind": "method",
+      "to": "/attributes/:section",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/manage/document-attributes/document-attributes.component.ts",
+      "from": "DocumentAttributesComponent::ngOnInit",
+      "from_kind": "method",
+      "to": "/dashboard",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/manage/document-attributes/document-attributes.component.ts",
+      "from": "DocumentAttributesComponent::onNavChange",
+      "from_kind": "method",
+      "to": "/attributes/:section",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/components/manage/share-links/share-link-list/share-link-list.component.ts",
+      "from": "ShareLinkListComponent",
+      "from_kind": "class",
+      "to": "/documents/:id",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/components/not-found/not-found.component.ts",
+      "from": "NotFoundComponent",
+      "from_kind": "class",
+      "to": "/dashboard",
+      "via": "angular-router-link"
+    },
+    {
+      "file": "src-ui/src/app/guards/permissions.guard.ts",
+      "from": "PermissionsGuard::canActivate",
+      "from_kind": "method",
+      "to": "/dashboard",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/services/document-list-view.service.ts",
+      "from": "DocumentListViewService::getQuickFilterUrl",
+      "from_kind": "method",
+      "to": "/documents",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/services/document-list-view.service.ts",
+      "from": "DocumentListViewService::loadSavedView",
+      "from_kind": "method",
+      "to": "/view/:id",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/services/document-list-view.service.ts",
+      "from": "DocumentListViewService::quickFilter",
+      "from_kind": "method",
+      "to": "/documents",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/services/document-list-view.service.ts",
+      "from": "DocumentListViewService::reload",
+      "from_kind": "method",
+      "to": "/documents",
+      "via": "framework"
+    },
+    {
+      "file": "src-ui/src/app/services/task-notification.service.ts",
+      "from": "TaskNotificationService::show",
+      "from_kind": "method",
+      "to": "/tasks",
+      "via": "framework"
+    }
+  ],
+  "unread": [
+    {
+      "stratum": "route-permissions",
+      "source": "src-ui/src/app/app-routing.module.ts",
+      "reason": "codegraph records each route's component and layout, not data.requiredPermission / requiredPermissionAny / requireAdmin",
+      "remedy": "read the guard data from the Routes table (ruff Angular arm, or a codegraph synthesizer)"
+    },
+    {
+      "stratum": "route-redirects",
+      "source": "src-ui/src/app/app-routing.module.ts",
+      "reason": "redirectTo entries (documentproperties, tags, correspondents, documenttypes, storagepaths, customfields, settings/*, **) produce no route node",
+      "remedy": "same reader as route-permissions"
+    },
+    {
+      "stratum": "backend-routes",
+      "source": "src/paperless/urls.py",
+      "reason": "codegraph produced no route node from Django urlpatterns or the DRF router",
+      "remedy": "Django URL arm on ruff_python_spo emitting RoutesTo / RouteScope"
+    }
+  ]
+}
