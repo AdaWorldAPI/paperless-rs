@@ -27,7 +27,7 @@ load-bearing: the OCR boundary hands over no byte offsets to attach a span to
 ## 1. The shape
 
 ```
-     retina: tesseract-rs (pixels) │ spider-rs (DOM)
+     retina: tesseract-rs (pixels) │ paperless-dom (DOM)
                              │
                              ▼
               ogar_doc_ir::DocIr   (AUTHORITATIVE)
@@ -566,7 +566,7 @@ proven otherwise.
    Until measured, no scale claim.
 2. **A real retina.** This probe builds its `DocIr` from text; the next one
    should take `ogar-from-docv1`'s output on an actual scan and a
-   `spider_doc_ir` crawl of the same content, and check that both present the
+   `paperless-dom` crawl of the same content, and check that both present the
    same span population shape to the tokenizer.
 3. **G2 — the lawful lane.** `SoaEnvelope` or a tenant, with the receipt column
    layout designed against the measured 30–54 % framing overhead.
