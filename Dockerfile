@@ -38,7 +38,7 @@
 # this file makes the fix land either way.
 
 # ── builder ─────────────────────────────────────────────────────────────────
-FROM rust:1.100-bookworm AS builder
+FROM rust:1.100.1-bookworm AS builder
 
 # `git` for the four clones (tesseract-rs + its three siblings);
 # `protobuf-compiler` + `libprotobuf-dev` for `lance-encoding`'s build script

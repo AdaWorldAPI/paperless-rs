@@ -33,6 +33,7 @@ repository = "https://github.com/AdaWorldAPI/paperless-rs"
 #   tesseract-ogar        ogar-vocab           = { path = "../../../OGAR/..." }
 #                         lance-graph-contract = { path = "../../../lance-graph/..." }
 #                         deepnsm              = { path = "../../../lance-graph/..." }
+#                         causal-edge          = { path = "../../../lance-graph/..." }
 #   tesseract-recognizer  ndarray              = { path = "../../../ndarray" }
 #   tesseract-core        lance-graph-contract = { path = "../../../lance-graph/..." }
 #   deepnsm (in LG)       ndarray              = { path = "../../../ndarray" }
@@ -82,16 +83,17 @@ sha2 = { version = "0.10", default-features = false }
 ruff_python_spo = { git = "https://github.com/AdaWorldAPI/ruff", branch = "main" }
 ruff_spo_triplet = { git = "https://github.com/AdaWorldAPI/ruff", branch = "main" }
 serde_json = "1"
-# Arrow, in lockstep with the lance family (lance 14 / lancedb 0.41 /
-# datafusion 54 / arrow 58). paperless-search reads the record batches Lance
+# Arrow, in lockstep with the lance family (lance 15 / lancedb 0.42 /
+# datafusion 55 / arrow 59). paperless-search reads the record batches Lance
 # returns; it indexes their string buffers in place.
-arrow-array = "58"
-arrow-schema = "58"
+arrow-array = "59"
+arrow-schema = "59"
 
 [patch."https://github.com/AdaWorldAPI/tesseract-rs"]
 ogar-vocab = { git = "https://github.com/AdaWorldAPI/OGAR", branch = "main" }
 lance-graph-contract = { git = "https://github.com/AdaWorldAPI/lance-graph", branch = "main" }
 deepnsm = { git = "https://github.com/AdaWorldAPI/lance-graph", branch = "main" }
+causal-edge = { git = "https://github.com/AdaWorldAPI/lance-graph", branch = "main" }
 ndarray = { git = "https://github.com/AdaWorldAPI/ndarray", branch = "master" }
 
 [patch."https://github.com/AdaWorldAPI/lance-graph"]
