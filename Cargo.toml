@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/paperless-kv", "crates/paperless-intake", "crates/paperless-token", "crates/paperless-harvest", "crates/paperless-search"]
+members = ["crates/paperless-kv", "crates/paperless-dom", "crates/paperless-intake", "crates/paperless-token", "crates/paperless-harvest", "crates/paperless-search"]
 
 [workspace.package]
 version = "0.0.1"
@@ -55,7 +55,7 @@ ogar-vocab = { git = "https://github.com/AdaWorldAPI/OGAR", branch = "main" }
 # span addressing. The token seam consumes it rather than minting a parallel
 # `source_id`/`span_id`. Default features only: `classview` is OFF, so this
 # edge stays serde-only and pulls no canon dependency.
-# `spider_doc_ir` declares `ogar-doc-ir = { branch = "main" }`, and cargo does
+# `tesseract-rs` resolves it on branch `main` too, and cargo does
 # NOT unify a `branch` and a `rev` source even when both resolve to the same
 # commit, so this must float on the same branch to give one `DocIr` type.
 # `ogar_doc_ir::from_json` hard-fails on an off-vocabulary `RegionKind` or a
@@ -65,9 +65,6 @@ ogar-doc-ir = { git = "https://github.com/AdaWorldAPI/OGAR", branch = "main" }
 # so this edge costs nothing; note it does NOT pull tesseract itself — a caller
 # that already has doc.v1 from anywhere converts without an OCR dependency.
 ogar-from-docv1 = { git = "https://github.com/AdaWorldAPI/OGAR", branch = "main" }
-# The DOM retina: HTML -> `DocIr`, one function, `lol_html` + `sha2`. Merged in
-# the spider fork; a web page and a scan therefore land as ONE shape.
-spider_doc_ir = { git = "https://github.com/AdaWorldAPI/spider", branch = "main" }
 lance-graph-contract = { git = "https://github.com/AdaWorldAPI/lance-graph", branch = "main" }
 # The semantic consumer of the token seam. Standalone crate (its own empty
 # `[workspace]` table) inside the same checkout; only dep is the contract crate

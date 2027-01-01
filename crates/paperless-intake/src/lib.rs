@@ -10,15 +10,8 @@
 //!
 //! | retina | producer | this crate calls |
 //! |---|---|---|
-//! | DOM (a web page) | `spider_doc_ir` (`AdaWorldAPI/spider`) | `ingest_html` (feature `dom`) |
+//! | DOM (a web page) | `paperless-dom` | `ingest_html` (feature `dom`) |
 //! | pixel (a scan) | tesseract-rs → `doc.v1` → `ogar-from-docv1` | [`ingest_doc_v1`] |
-//!
-//! ⚠ The DOM leg is behind the OFF-by-default `dom` feature because
-//! `spider_doc_ir` does not currently compile against `ogar-doc-ir` main — it
-//! omits `TableCell::confidence`, a field added upstream after spider's only
-//! commit (2026-07-14). One line upstream fixes it; the manifest carries the
-//! detail. Nothing here works around it, because working around a broken
-//! producer is how two IRs start diverging.
 //!
 //! So intake's job is not to build a producer. It is to run the **gate** in
 //! front of them, hand back one shape, and be honest about which retina
@@ -50,7 +43,7 @@
 //! different bytes and therefore different hashes; cross-retina convergence is
 //! a facts question (`ogar_doc_ir::converges_on_facts`). Per-acquisition is
 //! exactly what a dedup gate wants, so the two agree here rather than merely
-//! coexisting: `spider_doc_ir::harvest` hashes `content.as_bytes()`, which is
+//! coexisting: `paperless_dom::harvest` hashes `content.as_bytes()`, which is
 //! the same hash [`paperless_kv::preflight`] computes over the same bytes —
 //! asserted, not assumed (see `dom_identity_matches_the_gate`).
 
@@ -149,7 +142,7 @@ pub fn ingest_html<I: DedupIndex>(bytes: &[u8], index: &I) -> Result<Ingested, I
     let html = core::str::from_utf8(bytes).map_err(IntakeError::NotUtf8)?;
     Ok(Ingested::Novel {
         hash,
-        ir: Box::new(spider_doc_ir::harvest(html)),
+        ir: Box::new(paperless_dom::harvest(html)),
     })
 }
 
@@ -286,7 +279,7 @@ mod tests {
     #[cfg(feature = "dom")]
     #[test]
     fn dom_identity_matches_the_gate() {
-        // `spider_doc_ir::harvest` hashes `content.as_bytes()`; `preflight`
+        // `paperless_dom::harvest` hashes `content.as_bytes()`; `preflight`
         // hashes the same bytes. If these ever diverge, a document's gate
         // identity and its IR identity would disagree — silently.
         let out = ingest_html(PAGE.as_bytes(), &Empty).expect("utf-8");
