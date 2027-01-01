@@ -215,6 +215,9 @@ pub fn ingest_image<I: DedupIndex>(
             with_dict: false,
             harvest_profile: None,
             binarize: BinarizeMode::default(),
+            // Both as before tesseract-ogar had them: off.
+            ruled_tables: false,
+            second_reader: false,
         })
         .map_err(IntakeError::Ocr)?;
     let OcrResponse::DocumentOut { doc_json, .. } = resp else {
