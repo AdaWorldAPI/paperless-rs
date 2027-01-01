@@ -1,0 +1,18 @@
+[package]
+name = "paperless-dom"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository.workspace = true
+description = "The DOM retina: an HTML page becomes the same `DocIr` a scanned document does."
+
+# Was `spider_doc_ir` in AdaWorldAPI/spider (its pull request #1). It uses
+# nothing of spider, and a sync of that fork with its upstream dropped it.
+[dependencies]
+lol_html = "2"
+sha2 = "0.10"
+ogar-doc-ir.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
